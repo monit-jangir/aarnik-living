@@ -1,0 +1,295 @@
+/* Editorial Craftsmanship Page Styles */
+
+.pageContainer {
+  background-color: var(--color-off-white);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  padding-bottom: 6rem;
+}
+
+/* Page Header */
+.headerSection {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 6rem 1.5rem 4rem 1.5rem;
+}
+
+.headerLabel {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.headerTitle {
+  font-family: var(--font-serif-display), var(--font-serif);
+  font-size: 2.75rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-charcoal);
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .headerTitle {
+    font-size: 3.75rem;
+  }
+}
+
+.headerDesc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #555;
+  font-family: var(--font-sans);
+}
+
+/* Steps Narrative List */
+.narrativeList {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+}
+
+@media (min-width: 1024px) {
+  .narrativeList {
+    gap: 10rem;
+  }
+}
+
+.stepSection {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .stepSection {
+    flex-direction: row;
+    gap: 5rem;
+  }
+  
+  .sectionNormal {
+    flex-direction: row;
+  }
+  
+  .sectionReverse {
+    flex-direction: row-reverse;
+  }
+}
+
+/* Text Column */
+.textColumn {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .textColumn {
+    width: 50%;
+  }
+}
+
+.stepHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.stepNumber {
+  font-family: var(--font-serif-display), var(--font-serif);
+  font-size: 3.5rem;
+  font-weight: 400;
+  color: var(--color-gold);
+  line-height: 1;
+}
+
+.stepStage {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-walnut);
+  text-transform: uppercase;
+}
+
+.stepTitle {
+  font-family: var(--font-serif-display), var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: 1.25rem;
+  color: var(--color-charcoal);
+}
+
+@media (min-width: 768px) {
+  .stepTitle {
+    font-size: 2.25rem;
+  }
+}
+
+.stepDesc {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #555;
+  margin-bottom: 2rem;
+}
+
+/* Minimalist Metrics Grid */
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.metricLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #888;
+  text-transform: uppercase;
+}
+
+.metricValue {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-charcoal);
+}
+
+/* Visual Column */
+.visualColumn {
+  width: 100%;
+}
+
+@media (min-width: 1024px) {
+  .visualColumn {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-white);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border);
+}
+
+.stepImage {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.imageContainer:hover .stepImage {
+  transform: scale(1.03);
+}
+
+/* Quote Card Visual */
+.quoteCard {
+  background-color: var(--color-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 3rem 2.5rem;
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  text-align: center;
+}
+
+.quoteMark {
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+  font-family: var(--font-serif-display), var(--font-serif);
+  font-size: 6rem;
+  color: rgba(212, 163, 89, 0.15);
+  line-height: 1;
+}
+
+.quoteText {
+  font-family: var(--font-serif-display), var(--font-serif);
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--color-walnut);
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .quoteText {
+    font-size: 1.5rem;
+  }
+}
+
+/* Call to Action Footer Section */
+.footerSection {
+  max-width: 700px;
+  margin: 8rem auto 2rem auto;
+  text-align: center;
+  padding: 5rem 1.5rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 40px rgba(92, 61, 46, 0.03);
+}
+
+.footerTitle {
+  font-family: var(--font-serif-display), var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  color: var(--color-charcoal);
+}
+
+.footerDesc {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #666;
+  margin-bottom: 2.25rem;
+  padding: 0 1rem;
+}
+
+.ctaButton {
+  display: inline-block;
+  background-color: var(--color-walnut);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1rem 2.5rem;
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-md);
+}
+
+.ctaButton:hover {
+  background-color: var(--color-walnut-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(92, 61, 46, 0.15);
+}

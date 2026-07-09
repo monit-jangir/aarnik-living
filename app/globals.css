@@ -1,26 +1,339 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand Color Palette */
+  --color-charcoal: #1A1A1A;
+  --color-off-white: #FAF8F5;
+  --color-walnut: #5C3D2E;
+  --color-walnut-hover: #472F24;
+  --color-gold: #B8976A;
+  --color-gold-hover: #A08055;
+  --color-sage: #A8B5A0;
+  --color-sage-light: #F0F3EF;
+  --color-warm-grey: #E8E4DF;
+  --color-warm-grey-light: #F3F1EE;
+  --color-forest: #AD9C8E;
+  --color-forest-dark: #7A6C60;
+  --color-white: #FFFFFF;
+  
+  /* Semantic Colors */
+  --background: var(--color-off-white);
+  --foreground: var(--color-charcoal);
+  --primary: var(--color-walnut);
+  --primary-hover: var(--color-walnut-hover);
+  --secondary: var(--color-gold);
+  --border: var(--color-warm-grey);
+  
+  /* Fonts */
+  --font-serif: var(--font-serif-display), 'Bodoni Moda', serif;
+  --font-heading: var(--font-heading), 'Raleway', sans-serif;
+  --font-sans: var(--font-sans), 'Inter', sans-serif;
+  
+  /* Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast: all 0.15s ease;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(92, 61, 46, 0.04);
+  --shadow-md: 0 4px 12px rgba(92, 61, 46, 0.06);
+  --shadow-lg: 0 12px 24px rgba(92, 61, 46, 0.08);
+  --shadow-xl: 0 20px 40px rgba(92, 61, 46, 0.12);
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  font-family: var(--font-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  background-color: var(--background);
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Typography Custom Rules */
+h1, h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-charcoal);
+}
+
+h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--color-charcoal);
+}
+
+p {
+  line-height: 1.6;
+  color: #4A4A4A;
+  font-size: 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  font-family: var(--font-sans);
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Selection Color */
+::selection {
+  background-color: var(--color-warm-grey);
+  color: var(--color-charcoal);
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-off-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-warm-grey);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Common Global Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp3D {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(12deg) translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Helper Utilities */
+.animate-fade-in {
+  animation: fadeIn 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp3D 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Form Styles Global */
+input, select, textarea {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-warm-grey);
+  background-color: var(--color-white);
+  border-radius: var(--radius-sm);
+  color: var(--color-charcoal);
+  transition: var(--transition-fast);
+  outline: none;
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 2px rgba(184, 151, 106, 0.1);
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* ==========================================================================
+   GLOBAL MINIMALIST UNIFICATION (Outlined, Square-Cornered HUD Theme)
+   ========================================================================== */
+
+/* 1. Global Typography: Force Didone serif style for major display titles, and clean sans-serif for card/sub headings sitewide */
+h1, h2,
+[class*="HeroTitle"],
+[class*="heroTitle"],
+[class*="sectionTitle"],
+[class*="pageTitle"],
+[class*="PageTitle"],
+[class*="swatchTitle"] {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.03em !important;
+  line-height: 1.2 !important;
+}
+
+h3, h4, h5, h6,
+[class*="uspTitle"],
+[class*="productName"],
+[class*="categoryName"],
+[class*="plusHeader"],
+[class*="storyTitle"],
+[class*="journalTitle"],
+[class*="cardTitle"] {
+  font-family: var(--font-heading) !important;
+  font-weight: 300 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  line-height: 1.4 !important;
+}
+
+/* 2. Global Cards Reset: Remove rounded corners and shadows from cards */
+[class*="Card"],
+[class*="card"] {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border: 1px solid var(--color-warm-grey) !important;
+}
+
+/* 3. Global CTA Buttons: Outlined, rectangular, wide letter-spaced buttons */
+[class*="btnPrimary"],
+[class*="btnOutline"],
+[class*="btnNext"],
+[class*="submitBtn"],
+[class*="customizeBtn"],
+[class*="swatchBtn"],
+[class*="addToCartBtn"],
+[class*="filterToggleBtn"],
+[class*="clearFiltersBtn"],
+[class*="actionBtn"],
+[class*="applyFiltersBtn"] {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 500 !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.15em !important;
+  transition: var(--transition-smooth) !important;
+}
+
+/* Specific styling for primary outlined buttons on light backgrounds */
+[class*="btnPrimary"],
+[class*="btnNext"],
+[class*="submitBtn"],
+[class*="customizeBtn"],
+[class*="swatchBtn"],
+[class*="addToCartBtn"],
+[class*="filterToggleBtn"],
+[class*="clearFiltersBtn"],
+[class*="actionBtn"],
+[class*="applyFiltersBtn"] {
+  border: 1px solid var(--color-charcoal) !important;
+  background-color: transparent !important;
+  color: var(--color-charcoal) !important;
+  padding: 1.1rem 2.5rem !important;
+}
+
+[class*="btnPrimary"]:hover,
+[class*="btnNext"]:hover,
+[class*="submitBtn"]:hover,
+[class*="customizeBtn"]:hover,
+[class*="swatchBtn"]:hover,
+[class*="addToCartBtn"]:hover,
+[class*="filterToggleBtn"]:hover,
+[class*="clearFiltersBtn"]:hover,
+[class*="actionBtn"]:hover,
+[class*="applyFiltersBtn"]:hover {
+  background-color: var(--color-charcoal) !important;
+  color: var(--color-white) !important;
+  border-color: var(--color-charcoal) !important;
+}
+
+/* Back navigation button reset */
+[class*="btnBack"] {
+  border-radius: 0 !important;
+  border: 1px solid rgba(26, 26, 26, 0.3) !important;
+  background-color: transparent !important;
+  color: var(--color-charcoal) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.15em !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 500 !important;
+  font-size: 0.8rem !important;
+  transition: var(--transition-fast) !important;
+  padding: 0.75rem 2rem !important;
+}
+
+[class*="btnBack"]:hover {
+  background-color: var(--color-warm-grey-light) !important;
+  border-color: var(--color-charcoal) !important;
+}
+
+/* Wishlist Action PDP Button */
+[class*="wishlistActionBtn"],
+[class*="wishlistBtn"] {
+  border-radius: 0 !important;
+  border: 1px solid var(--color-charcoal) !important;
+  background-color: transparent !important;
 }

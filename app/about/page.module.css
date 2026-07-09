@@ -1,0 +1,374 @@
+/* About Us Page Styles */
+
+.hero {
+  position: relative;
+  height: 40vh;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  text-align: center;
+  overflow: hidden;
+  background-color: var(--color-charcoal);
+  padding: 0 1.5rem;
+}
+
+.heroImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0.6;
+}
+
+.heroOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(26, 26, 26, 0.4) 0%, rgba(26, 26, 26, 0.7) 100%);
+  z-index: 2;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 3;
+}
+
+.heroTitle {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.heroSub {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  color: var(--color-warm-grey-light);
+}
+
+/* Sections */
+.section {
+  padding: 6rem 1.5rem;
+}
+
+/* Brand Story Grid layout */
+.storyGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .storyGrid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+.storyTitle {
+  font-size: 2.25rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  line-height: 1.25;
+}
+
+.storyText {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  color: #4A4A4A;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+.storyImageWrapper {
+  position: relative;
+  height: 350px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+@media (min-width: 640px) {
+  .storyImageWrapper {
+    height: 450px;
+  }
+}
+
+.storyImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Values Grid layout */
+.valuesSection {
+  background-color: var(--color-off-white);
+}
+
+.valuesHeader {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4.5rem auto;
+}
+
+.valuesTitle {
+  font-size: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+.valuesSub {
+  font-family: var(--font-sans);
+  color: #666;
+}
+
+.valuesGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .valuesGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.valueCard {
+  background-color: var(--color-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  gap: 1.5rem;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.valueCard:hover {
+  transform: perspective(1000px) rotateX(3deg) rotateY(-3deg) translateY(-6px);
+  box-shadow: 0 16px 32px rgba(92, 61, 46, 0.08);
+}
+
+.valueIcon {
+  font-size: 2.25rem;
+  color: var(--color-gold);
+  line-height: 1;
+}
+
+.valueTitle {
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  margin-bottom: 0.75rem;
+}
+
+.valueDesc {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Craftsmanship Dark section styling */
+.craftSection {
+  background-color: var(--color-forest-dark);
+  color: var(--color-off-white);
+}
+
+.craftContent {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.craftTitle {
+  font-size: 2.25rem;
+  color: var(--color-off-white);
+  margin-bottom: 1.5rem;
+}
+
+.craftDesc {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #a8b2ac;
+  margin-bottom: 3.5rem;
+}
+
+.statsBar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  border-top: 1px solid rgba(232, 228, 239, 0.15);
+  padding-top: 3rem;
+}
+
+@media (min-width: 768px) {
+  .statsBar {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.statNum {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  margin-bottom: 0.5rem;
+}
+
+.statLabel {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #a8b2ac;
+}
+
+/* Materials Cards grid styling */
+.materialsHeader {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem auto;
+}
+
+.materialsGrid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .materialsGrid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.materialCard {
+  background-color: var(--color-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.materialCard:hover {
+  transform: perspective(1000px) rotateX(3deg) rotateY(-3deg) translateY(-6px);
+  box-shadow: 0 16px 32px rgba(92, 61, 46, 0.08);
+}
+
+.woodType {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-charcoal);
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--color-gold);
+  padding-bottom: 0.5rem;
+  align-self: flex-start;
+}
+
+.materialDesc {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.properties {
+  margin-top: auto;
+  list-style: none;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.propItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-charcoal);
+  font-weight: 500;
+}
+
+.bullet {
+  color: var(--color-gold);
+}
+
+/* Founder quote block styling */
+.quoteSection {
+  background-color: var(--color-off-white);
+  text-align: center;
+  padding: 5rem 1.5rem;
+}
+
+.quoteContainer {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.quoteMark {
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--color-gold);
+  height: 2.5rem;
+}
+
+.quoteText {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-charcoal);
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+@media (min-width: 768px) {
+  .quoteText {
+    font-size: 1.85rem;
+  }
+}
+
+.quoteAuthor {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-walnut);
+}
+
+.quoteTitle {
+  font-size: 0.8rem;
+  color: #777;
+  margin-top: 0.25rem;
+}
